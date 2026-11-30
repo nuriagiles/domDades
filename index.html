@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor d'Incidències Informàtiques</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="inc-wrapper">
+    <!-- Header -->
+    <header class="inc-header">
+      <h1><i class="fa-solid fa-wrench"></i> Gestor d'Incidències Informàtiques</h1>
+      <p>Sistema de gestió d'incidències per al departament d'IT</p>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="inc-kpis">
+      <div class="inc-kpi-box">
+        <span id="total" class="inc-kpi-num"></span>
+        <span class="inc-kpi-text">Total Incidències</span>
+      </div>
+      <div class="inc-kpi-box">
+        <span id="oberta" class="inc-kpi-num"></span>
+        <span class="inc-kpi-text">Obertes</span>
+      </div>
+      <div class="inc-kpi-box">
+        <span id="proces" class="inc-kpi-num"></span>
+        <span class="inc-kpi-text">En Procés</span>
+      </div>
+      <div class="inc-kpi-box">
+        <span id="tancades" class="inc-kpi-num"></span>
+        <span class="inc-kpi-text">Tancades</span>
+      </div>
+    </section>
+
+    <!-- Filters Section -->
+    <section class="inc-filtres">
+      <div class="inc-filtre-camp">
+        <label for="estat">Estat</label>
+        <select id="estat">
+          <option value="">--Selecciona--</option>
+          <option value="tots">Tots</option>
+          <option value="obert">Obert</option>
+          <option value="en-proces">En Procés</option>
+          <option value="tancat">Tancat</option>
+        </select>
+      </div>
+
+      <div class="inc-filtre-camp">
+        <label for="prioritat">Prioritat</label>
+        <select id="prioritat">
+          <option value="">--Selecciona--</option>
+          <option value="totes">Totes</option>
+          <option value="alta">Alta</option>
+          <option value="mitjana">Mitjana</option>
+          <option value="baixa">Baixa</option>
+        </select>
+      </div>
+
+      <button type="button" class="inc-btn-netejar">Netejar Filtres</button>
+    </section>
+
+    <!-- Action Bar -->
+    <div class="inc-accions-barra">
+      <button type="button" id="incidencia" class="inc-btn-nova"><i class="fa-solid fa-plus"></i> ➕ Nova Incidència</button>
+    </div>
+
+    <!-- Table Section -->
+    <div class="inc-taula-scroll">
+      <table class="inc-taula">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Títol</th>
+            <th>Descripció</th>
+            <th>Estat</th>
+            <th>Prioritat</th>
+            <th>Assignat</th>
+            <th>Data</th>
+            <th>Accions</th>
+          </tr>
+        </thead>
+        <tbody id="tabla">
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal-incidencia" class="inc-modal">
+      <div class="inc-modal-caixa">
+        <div class="inc-modal-capcalera">
+          <h2>Nova Incidència</h2>
+          <button type="button" class="inc-btn-tancar-x" id="btn-cerrar" aria-label="Tancar">❌</button>
+        </div>
+        <form id="form-incidencia">
+          <div class="inc-camp">
+            <label for="titulo">Títol</label>
+            <input type="text" id="titulo" placeholder="Títol de la incidència" required>
+          </div>
+
+          <div class="inc-camp">
+            <label for="descripcion">Descripció</label>
+            <textarea id="descripcion" placeholder="Descripció"></textarea>
+          </div>
+
+          <div class="inc-camp">
+            <label for="estat-form">Estat</label>
+            <select id="estat-form">
+              <option value="">--Selecciona--</option>
+              <option value="obert">Obert</option>
+              <option value="en-proces">En Procés</option>
+              <option value="tancat">Tancat</option>
+            </select>
+          </div>
+
+          <div class="inc-camp">
+            <label for="prioritat-form">Prioritat</label>
+            <select id="prioritat-form">
+              <option value="">--Selecciona--</option>
+              <option value="alta">Alta</option>
+              <option value="mitjana">Mitjana</option>
+              <option value="baixa">Baixa</option>
+            </select>
+          </div>
+
+          <div class="inc-camp">
+            <label for="asignado">Assignat a</label>
+            <input type="text" id="asignado" placeholder="Nom de la persona">
+          </div>
+
+          <div class="inc-modal-peu">
+            <button type="button" class="inc-btn-cancelar" id="btn-cancelar">Tancar</button>
+            <button type="submit" class="inc-btn-desar" id="btn-save">Desar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+  <script src="script.js"></script>
+
+</body>
+</html>
